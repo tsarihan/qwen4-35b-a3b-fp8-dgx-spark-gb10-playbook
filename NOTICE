@@ -1,0 +1,17 @@
+Qwen4-35B-A3B-FP8 on one DGX Spark (GB10) — serving playbook and benchmarks
+Copyright (c) 2026 Tom Sarihan, Desnet AI LLC
+
+Licensed under the Apache License, Version 2.0.
+
+This work builds on, and is measured against, the following third-party projects.
+All trademarks and model weights remain the property of their respective owners.
+
+  Qwen4-35B-A3B / -FP8                          Qwen (Alibaba), Apache-2.0
+  TensorFold (tensorfold-native)                Ash Hart and the TensorFold contributors
+  Qwen4-35B-A3B-Single-DGX-Spark-TensorFold     robbert229, fork of MiaAI-Lab's recipe (MIT)
+                                                 -- cloned at a pinned commit, not redistributed
+  Qwen3.8-27B                                   Qwen (Alibaba)   -- comparison baseline
+  SWE-bench Pro                                 ScaleAI          -- pending
+  mini-swe-agent                                SWE-agent authors
+
+No model weights or container images are redistributed in this repository. Scripts and results only.

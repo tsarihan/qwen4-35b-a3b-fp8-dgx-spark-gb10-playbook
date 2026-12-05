@@ -1,0 +1,10 @@
+# LiteLLM proxy route used for the gateway checks (and, later, the SWE-bench Pro agent).
+# Replace SPARK_HOST with the Spark's address.
+model_list:
+  - model_name: "qwen4"
+    litellm_params:
+      model: "openai/Qwen4-35B-A3B"
+      api_base: "http://SPARK_HOST:8888/v1"
+      api_key: "local"
+      max_input_tokens: 262144     # 1048576 when serving scripts/serve-1m.sh
+      request_timeout: 14400

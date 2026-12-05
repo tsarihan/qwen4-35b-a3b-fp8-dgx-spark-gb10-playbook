@@ -1,0 +1,6 @@
+exact prompt tokens: 1,043,900
+pass 1-cold: ttft=545.1s total=546.2s | needleA(3%)=PASS needleB(96%)=PASS | error=None
+   answer tail: VERMILION-OTTER-4471 | COBALT-HERON-9038
+pass 2-cached: ttft=0.8s total=1.8s | needleA(3%)=PASS needleB(96%)=PASS | error=None
+   answer tail: VERMILION-OTTER-4471 | COBALT-HERON-9038
+[saved needle-1m-1m.json]

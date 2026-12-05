@@ -1,0 +1,91 @@
+{
+ "model": "Qwen4-35B-A3B",
+ "base_url": "http://localhost:8888",
+ "needles": 5,
+ "results": [
+  {
+   "target": 4096,
+   "prompt_tokens": 4172,
+   "ttft_s": 1.0392301082611084,
+   "prefill_tps": 4014.5103253222696,
+   "completion_tokens": 184,
+   "reasoning_tokens": 103,
+   "decode_tps": 100.32807373311668,
+   "total_s": 2.873213291168213,
+   "needles_found": "5/5",
+   "all_found": true,
+   "per_needle": {
+    "vault authorization code@0.10": true,
+    "emergency bypass phrase@0.30": true,
+    "cold storage locker id@0.50": true,
+    "relay handshake token@0.70": true,
+    "archive retrieval key@0.90": true
+   },
+   "answer_head": "vault authorization code: CRIMSON-LYNX-4696\nemergency bypass phrase: OTTER-LYNX-5644\ncold storage locker id: COBALT-LYNX-7948\nrelay handshake token: KESTREL-VERMILION-5287\narchive retrieval key: COBAL",
+   "error": null
+  },
+  {
+   "target": 32768,
+   "prompt_tokens": 33059,
+   "ttft_s": 8.008522272109985,
+   "prefill_tps": 4127.977531526553,
+   "completion_tokens": 284,
+   "reasoning_tokens": 203,
+   "decode_tps": 103.76279292604613,
+   "total_s": 10.745534181594849,
+   "needles_found": "5/5",
+   "all_found": true,
+   "per_needle": {
+    "vault authorization code@0.10": true,
+    "emergency bypass phrase@0.30": true,
+    "cold storage locker id@0.50": true,
+    "relay handshake token@0.70": true,
+    "archive retrieval key@0.90": true
+   },
+   "answer_head": "vault authorization code: CRIMSON-LYNX-4696\nemergency bypass phrase: OTTER-LYNX-5644\ncold storage locker id: COBALT-LYNX-7948\nrelay handshake token: KESTREL-VERMILION-5287\narchive retrieval key: COBAL",
+   "error": null
+  },
+  {
+   "target": 131072,
+   "prompt_tokens": 131110,
+   "ttft_s": 34.73157095909119,
+   "prefill_tps": 3774.951618354056,
+   "completion_tokens": 235,
+   "reasoning_tokens": 154,
+   "decode_tps": 102.06540539113227,
+   "total_s": 37.034016132354736,
+   "needles_found": "5/5",
+   "all_found": true,
+   "per_needle": {
+    "vault authorization code@0.10": true,
+    "emergency bypass phrase@0.30": true,
+    "cold storage locker id@0.50": true,
+    "relay handshake token@0.70": true,
+    "archive retrieval key@0.90": true
+   },
+   "answer_head": "vault authorization code: CRIMSON-LYNX-4696\nemergency bypass phrase: OTTER-LYNX-5644\ncold storage locker id: COBALT-LYNX-7948\nrelay handshake token: KESTREL-VERMILION-5287\narchive retrieval key: COBAL",
+   "error": null
+  },
+  {
+   "target": 245000,
+   "prompt_tokens": 244788,
+   "ttft_s": 71.71464490890503,
+   "prefill_tps": 3413.361389587023,
+   "completion_tokens": 238,
+   "reasoning_tokens": 157,
+   "decode_tps": 100.75007652810194,
+   "total_s": 74.0769259929657,
+   "needles_found": "5/5",
+   "all_found": true,
+   "per_needle": {
+    "vault authorization code@0.10": true,
+    "emergency bypass phrase@0.30": true,
+    "cold storage locker id@0.50": true,
+    "relay handshake token@0.70": true,
+    "archive retrieval key@0.90": true
+   },
+   "answer_head": "vault authorization code: CRIMSON-LYNX-4696\nemergency bypass phrase: OTTER-LYNX-5644\ncold storage locker id: COBALT-LYNX-7948\nrelay handshake token: KESTREL-VERMILION-5287\narchive retrieval key: COBAL",
+   "error": null
+  }
+ ]
+}
