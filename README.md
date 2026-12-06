@@ -6,6 +6,7 @@ TensorFold's Zig engine, and measuring it with the same harness as the other pla
 this series.
 
 **Companion repos (same hardware, same test shapes):**
+- https://github.com/tsarihan/qwen4-35b-a3b-fp8-official-engines-dgx-spark-playbook (same model on the **official** vLLM / SGLang / llama.cpp images: tuned vLLM reaches 786 tok/s at 128 streams and a 370 s cold 1M prefill)
 - https://github.com/tsarihan/qwen3.8-27b-dgx-spark-gb10-playbook (the other single-Spark model)
 - https://github.com/tsarihan/qwen3.8-flash-next-fp8-2x-dgx-spark-playbook
 - https://github.com/tsarihan/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook
