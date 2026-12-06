@@ -25,10 +25,12 @@ def save(name, obj):
 
 
 def tokenize(text):
-    req = urllib.request.Request(API + "/tokenize", json.dumps({"model": MODEL, "prompt": text}).encode(),
+    # vLLM/SGLang take "prompt" and return "count"; llama.cpp takes "content" and returns only "tokens"
+    req = urllib.request.Request(API + "/tokenize", json.dumps({"model": MODEL, "prompt": text, "content": text}).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
-        return json.loads(r.read())["count"]
+        d = json.loads(r.read())
+    return d["count"] if "count" in d else len(d["tokens"])
 
 
 def stream(prompt, max_tokens, thinking=None, temperature=0.0):
@@ -67,6 +69,9 @@ def decode():
     prompt = ("Write a detailed engineering essay (at least 1500 words) about how speculative decoding works in "
               "mixture-of-experts language models, covering draft/verify loops, acceptance rates, and batching effects.")
     r = stream(prompt, 2048)
+    if r["ttft"] is None:
+        print(f"decode: failed | error={r['error']}")
+        return save("decode", {"model": MODEL, **r})
     dt = r["end"] - r["ttft"]
     ans = r["out_tokens"] - r["reasoning_tokens"]
     print(f"decode: {r['out_tokens']} tokens ({ans} answer + {r['reasoning_tokens']} reasoning) in {dt:.1f}s = "
@@ -204,7 +209,7 @@ def needle1m(path):
                      "prefill_tps": (r["prompt_tokens"] or n) / max(r["ttft"] or .01, .01),
                      "needleA_3pct": a, "needleB_96pct": b, "completion_tokens": r["out_tokens"],
                      "answer_tail": r["content"].strip()[-300:], "error": r["error"]})
-        print(f"pass {tag}: ttft={r['ttft']:.1f}s total={r['end']:.1f}s | needleA(3%)={'PASS' if a else 'FAIL'} "
+        print(f"pass {tag}: ttft={r['ttft'] or float('nan'):.1f}s total={r['end'] or float('nan'):.1f}s | needleA(3%)={'PASS' if a else 'FAIL'} "
               f"needleB(96%)={'PASS' if b else 'FAIL'} | error={r['error']}")
         print("   answer tail:", r["content"].strip()[-200:].replace("\n", " | "))
     save("needle-1m", {"model": MODEL, "prompt_tokens": n, "rows": rows})
