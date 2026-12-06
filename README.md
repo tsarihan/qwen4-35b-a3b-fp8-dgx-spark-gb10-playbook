@@ -93,7 +93,7 @@ scripts/serve-1m.sh
 python3 scripts/qwen4_tests.py sweep 1,2,4,5
 python3 scripts/qwen4_tests.py niah 4096,32768,131072,245000
 git clone https://github.com/tsarihan/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook scripts/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook
-python3 scripts/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook/scripts/needle.py gen   # writes needle-1m.txt (deterministic)
+python3 scripts/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook/scripts/needle.py gen 16120   # writes needle-1m.txt, 1,043,900 Qwen4 tokens, sha256 7af81140…
 TAG=1m python3 scripts/qwen4_tests.py needle1m scripts/glm-5.3-flash-fp4-local-1m-2x-dgx-spark-playbook/scripts/needle-1m.txt   # against serve-1m.sh
 ```
 

@@ -39,7 +39,7 @@ def stream(prompt, max_tokens, thinking=None, temperature=0.0):
         body["chat_template_kwargs"] = {"enable_thinking": thinking}
     req = urllib.request.Request(API + "/v1/chat/completions", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
-    t0 = time.time(); res = {"ttft": None, "out_tokens": 0, "content": "", "reasoning": "", "error": None}
+    t0 = time.time(); res = {"ttft": None, "out_tokens": 0, "prompt_tokens": None, "content": "", "reasoning": "", "error": None}
     try:
         with urllib.request.urlopen(req, timeout=7200) as r:
             for line in r:
